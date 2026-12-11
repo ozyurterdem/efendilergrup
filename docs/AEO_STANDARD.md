@@ -1,6 +1,6 @@
 # AEO Standardı (Answer Engine Optimization)
 
-> **Sürüm:** 1.0.0 · **Kapsam:** Kamuya açık içerik yayınlayan tüm web projeleri
+> **Sürüm:** 1.1.0 · **Kapsam:** Kamuya açık içerik yayınlayan tüm web projeleri
 > Bu katman **tüm sitelerde birebir aynıdır** ve tek master'dan senkronlanır
 > (`_project-standards/templates/AEO_STANDARD.md`). Elle düzenlenmez; siteye özel
 > değerler `SEO_INDIVIDUAL.md`'ye yazılır.
@@ -189,13 +189,27 @@ Her içerik sayfası, site geneli grafiğe **referansla bağlanan** kendi düğ�
 
 ### 2.3 FAQPage (KOŞULLU)
 
-- Google 7 Mayıs 2026'da FAQ rich result'ları Search'ten kaldırdı; Search Console FAQ
-  raporu ve Rich Results Test desteği Haziran 2026, API desteği Ağustos 2026'da bitti.
-- FAQPage tipi **deprecate değil** ve kullanılmayan yapılandırılmış veri Search için sorun
-  yaratmıyor.
+- Google, FAQ rich result'ını **7 Mayıs 2026'dan beri Search'te göstermiyor** (8 Mayıs 2026
+  deprecation notu; 15 Haziran 2026'da FAQ rich result dokümantasyonu kaldırıldı). Search
+  Console Performans raporunda FAQ görünümünün gösterimleri bu tarihten itibaren düşer.
+- **SERP genişlemesi beklenmez.** FAQ markup'ı Google'da görünür bir sonuç üretmez; eklenme
+  gerekçesi "rich result" olamaz.
+- Search Console FAQ raporu, Rich Results Test ve API desteğinin bitiş tarihini Google
+  açıklamadı. (1.0.0'daki "Haziran / Ağustos 2026" tarihleri resmi kaynakta bulunamadığı için
+  1.1.0'da kaldırıldı.)
+- Google'ın genel ilkesi: kullanılmayan yapılandırılmış veri Search için sorun yaratmaz ve
+  proaktif olarak kaldırılması gerekmez (2023 HowTo/FAQ duyurusu). Mevcut doğru markup'ı
+  sökmek için iş açılmaz.
+- **FAQ içeriği AEO için değerini korur:** gerçek kullanıcı sorusu + altında tam cevap, tam
+  olarak §1.2'nin istediği tek başına çıkarılabilir bloktur. Değer markup'ta değil, görünür
+  soru-cevap metnindedir.
 - **Kural:** Sayfada gerçek, yayıncı tarafından yazılmış soru-cevap içeriği varsa markup
-  kalır. Yoksa **eklenmez**. Kullanıcıların cevap gönderdiği forum tipi içerik için
+  kalabilir. Yoksa **eklenmez**. Kullanıcıların cevap gönderdiği forum tipi içerik için
   `FAQPage` değil `QAPage` kullanılır.
+- **`Dataset`:** Dataset yapılandırılmış verisi yalnız **Dataset Search**'te kullanılır, Google
+  Search'te kullanılmaz (Google güncelleme kaydı, 5 Kasım 2025). Yalnız gerçek, indirilebilir
+  bir veri seti sayfasında ve Dataset Search'te bulunmak için eklenir; Search/AI görünürlüğü
+  gerekçesiyle eklenmez.
 
 ---
 
@@ -300,7 +314,18 @@ Klasik sıralama takibi bu iş için geçersizdir. Ölçülecekler:
    `gemini.google.com`, `copilot.microsoft.com`.
 3. **Manuel spot-check** — ayda bir, hedef sorguları ChatGPT / Perplexity / Claude /
    Google AI Mode üzerinde sorup atıf alınıp alınmadığını kaydet.
-4. Google Search Console — schema hataları ve klasik arama tarafı.
+4. **Google Search Console — Üretken AI performans raporu (Search):** AI Overviews ve AI Mode
+   gösterim, tıklama ve CTR'si; sayfa/ülke/cihaz/tarih kırılımı. Sorgu ve pozisyon yoktur,
+   bu yüzden **sayfa bazında** izlenir; sorgu niyeti için Insights raporundaki sorgu grupları
+   ve gösterim payı. Otomasyon: Search Analytics API `scope=generativeAi` (veri 18 Mayıs
+   2026'dan). Ayrıntı ve tarihçe: GEO §0.6 ve §8.
+5. **Google Search Console — klasik taraf:** Performans raporu (Web; AI verisi de burada
+   sayılır, iki rapor toplanmaz) ve yapılandırılmış veri hataları. FAQ gösterimleri 7 Mayıs
+   2026'dan beri düştüğü için FAQ metriği AEO başarı ölçütü değildir (§2.3).
+6. **Bing Webmaster Tools — AI Performance:** Microsoft Copilot, Bing AI özetleri ve seçili
+   partner entegrasyonlarında atıf: Total Citations, Average Cited Pages, grounding queries
+   (örneklem), sayfa bazında atıf; Haziran 2026'dan beri Intents, Topics, Citation Share,
+   Compare (preview). **Tıklama/trafik vermez** — trafik için madde 2.
 
 ---
 
@@ -366,3 +391,37 @@ Bir sayfa aşağıdakilerin tamamı sağlanmadan yayına alınmaz:
 - [ ] `sitemap.xml` + RSS
 - [ ] AI crawler log dashboard'u kurulu
 - [ ] CI kontrolleri aktif
+
+---
+
+## Kaynaklar (dayanak dokümanlar)
+
+§2.3 ve §5'in 1.1.0'daki hükümleri aşağıdaki sayfalar 2026-12-11'de açılarak doğrulandı:
+
+1. Latest Google Search documentation updates — developers.google.com/search/updates
+   (8 Mayıs 2026 "Deprecating the FAQ rich result feature", 15 Haziran 2026 dokümantasyon
+   kaldırma, 5 Kasım 2025 Dataset açıklaması)
+2. Data anomalies in Search Console — support.google.com/webmasters/answer/6211453
+   (7 Mayıs 2026 FAQ gösterim düşüşü)
+3. Changes to HowTo and FAQ rich results (2023) — developers.google.com/search/blog/2023/08/howto-faq-changes
+   (kullanılmayan yapılandırılmış veri sorun yaratmaz)
+4. Generative AI performance report (Search) — support.google.com/webmasters/answer/16984139
+5. Generative AI data in the Search Analytics API (9 Aralık 2026) — developers.google.com/search/blog/2026/12/search-console-api-ai-platforms
+6. Search Console generative AI insights (1 Aralık 2026) — developers.google.com/search/blog/2026/12/search-generative-ai-insights
+7. Introducing AI Performance in Bing Webmaster Tools – Public Preview (Şubat 2026) — blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview
+8. New AI Visibility Insights in Bing Webmaster Tools (16 Haziran 2026) — blogs.bing.com/search/June-2026/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare
+
+## Changelog (AEO katmanı)
+
+### 1.1.0 — 2026-12-11
+- §2.3: FAQ rich result 7 May 2026'dan beri gösterilmiyor; SERP genişlemesi beklenmez, FAQ
+  içeriğinin AEO değeri korunur. Doğrulanamayan "SC raporu/RRT Haziran, API Ağustos 2026" bitiş
+  tarihleri ve "FAQPage deprecate değil" ifadesi kaldırıldı; yerine Google'ın "kullanılmayan
+  yapılandırılmış veri sorun yaratmaz" ilkesi kaynaklı yazıldı. `Dataset`'in yalnız Dataset
+  Search'te kullanıldığı eklendi.
+- §5: GSC Üretken AI performans raporu (sayfa bazında, `scope=generativeAi`) ve Bing Webmaster
+  Tools AI Performance (atıf, tıklama yok) eklendi; GSC maddesi AI ve klasik olarak ikiye ayrıldı.
+- Kaynaklar ve Changelog bölümleri eklendi.
+
+### 1.0.0
+- İlk sürüm.
