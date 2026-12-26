@@ -123,7 +123,12 @@
     "country": "Country",
     "category": "Category",
     "notes": "Volume & notes",
-    "submit": "Submit request"
+    "submit": "Submit request",
+    "sending": "Sending…",
+    "success": "Your request has reached us. We will get back to you shortly.",
+    "error": "Your request could not be sent right now. Please try again in a few minutes.",
+    "invalid": "Please fill in company name, email and country.",
+    "rate_limited": "Too many requests. Please try again in a minute."
   },
   "footer": {
     "tagline": "Mediterranean cotton traders. Transparent traceability, global reach.",

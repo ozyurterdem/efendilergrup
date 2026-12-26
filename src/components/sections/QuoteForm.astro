@@ -5,17 +5,18 @@
  * Ink-900 arka planlı teklif formu. 5 kolon gridde sol başlık + sağ form.
  * Input'lar underline-only stil, border-b bone-100/30, focus'ta border-bone-50.
  *
- * FORM STATUS: Backend henüz yok. `action="/api/quote"` placeholder —
- * ileride Astro API route veya 3rd-party (Formspree/Resend) ile bağlanacak.
- * `novalidate` ile native browser UI minimale indirildi; required attribute
- * mevcut, aksesibilite için label-input id eşleşmesi kuruldu.
+ * Gönderim: `src/scripts/quoteForm.ts` formu forms-relay'e JSON olarak POST
+ * eder (uç ve site anahtarı `site.forms`). JavaScript yoksa form gönderilmez;
+ * bu yüzden `action` yok. `website` alanı bot tuzağıdır (honeypot), görünmez.
+ * `novalidate` ile native browser UI minimale indirildi; doğrulama betikte
+ * `checkValidity` ile yapılır, label-input id eşleşmesi kuruludur.
  *
  * Select option'larındaki Türkçe/İngilizce çift başlık bilinçli — B2B
  * alıcıların çoğu uluslararası, kategori referanslarını iki dilde görmek
- * iletişimi kolaylaştırıyor. Locale prop'u şu an kullanılmıyor ama
- * form_id / analytics / query-string kullanımı için interface'te tutuldu.
+ * iletişimi kolaylaştırıyor.
  */
 import type { Locale } from '~/i18n';
+import { site } from '~/data/site';
 
 export interface Props {
   t: (key: string) => string;
@@ -41,12 +42,22 @@ const formId = `quote-form-${locale}`;
     </div>
     <form
       id={formId}
-      method="POST"
-      action="/api/quote"
       novalidate
+      data-quote-form
+      data-endpoint={site.forms.endpoint}
+      data-site-key={site.forms.siteKey}
+      data-msg-sending={t('quote.sending')}
+      data-msg-success={t('quote.success')}
+      data-msg-error={t('quote.error')}
+      data-msg-invalid={t('quote.invalid')}
+      data-msg-rate-limited={t('quote.rate_limited')}
       class="lg:col-span-3 space-y-6"
     >
       <input type="hidden" name="locale" value={locale} />
+      <div class="absolute -left-[9999px]" aria-hidden="true">
+        <label for={`${formId}-website`}>Website</label>
+        <input id={`${formId}-website`} type="text" name="website" tabindex="-1" autocomplete="off" />
+      </div>
       <div class="grid md:grid-cols-2 gap-6">
         <div>
           <label for={`${formId}-company`} class="label-xs text-bone-100/60 block mb-2">
@@ -121,6 +132,19 @@ const formId = `quote-form-${locale}`;
       >
         {t('quote.submit')} &rarr;
       </button>
+      <p
+        data-quote-status
+        role="status"
+        aria-live="polite"
+        class="text-sm min-h-6 text-bone-100/80 data-[kind=error]:text-red-300 data-[kind=success]:text-bone-50"
+      >
+      </p>
     </form>
   </div>
 </section>
+
+<script>
+  import { initQuoteForm } from '~/scripts/quoteForm';
+
+  document.querySelectorAll<HTMLFormElement>('[data-quote-form]').forEach(initQuoteForm);
+</script>

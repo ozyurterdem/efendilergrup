@@ -64,6 +64,12 @@ export const site = {
     whatsapp: '',
   },
 
+  /** Teklif formu forms-relay'e gider; `siteKey` relay'in sites.toml anahtarıdır. */
+  forms: {
+    endpoint: 'https://forms.siberkale.com/relay',
+    siteKey: 'efendilergrup',
+  },
+
   social: {
     linkedin: '',
     instagram: '',
