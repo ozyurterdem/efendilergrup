@@ -123,7 +123,12 @@
     "country": "Ülke",
     "category": "Kategori",
     "notes": "Miktar & notlar",
-    "submit": "Teklif gönder"
+    "submit": "Teklif gönder",
+    "sending": "Gönderiliyor…",
+    "success": "Talebiniz bize ulaştı. En kısa sürede dönüş yapacağız.",
+    "error": "Talebiniz şu an iletilemedi. Lütfen birkaç dakika sonra yeniden deneyin.",
+    "invalid": "Lütfen firma adı, e-posta ve ülke alanlarını doldurun.",
+    "rate_limited": "Çok sık gönderim yapıldı. Lütfen bir dakika sonra yeniden deneyin."
   },
   "footer": {
     "tagline": "Akdeniz'in pamuk tüccarı. Şeffaf izlenebilirlik, küresel erişim.",
