@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Efendiler Grup — Mersin'den Dünyaya Sertifikalı Pamuk Tedariki",
-    "description": "Efendiler Grup, Mersin merkezli pamuk ve türev ürünleri tedarikçisi. 21 ürün, 14+ ülke, GOTS/OEKO-TEX sertifikalı, şeffaf izlenebilirlik."
+    "title": "Efendiler Grup: Mersin'den Dünyaya Pamuk Tedariki",
+    "description": "Efendiler Grup, Mersin merkezli pamuk ve türev ürünleri tedarikçisi. 21 ürün, 14+ ülke, şeffaf izlenebilirlik."
   },
   "nav": {
     "products": "Ürünler",
@@ -17,7 +17,7 @@
   },
   "hero": {
     "eyebrow": "Küresel Pamuk Tedariki · 2021'den beri",
-    "subtitle": "Sertifikalı pamuk, elyaf ve telef tedariki. Mersin'den 14+ ülkeye, tam şeffaflıkla.",
+    "subtitle": "Pamuk, elyaf ve telef tedariki. Mersin'den 14+ ülkeye, tam şeffaflıkla.",
     "scroll": "Kaydır",
     "title": {
       "line1": "Akdeniz'den",
@@ -41,7 +41,7 @@
   "intro": {
     "eyebrow": "Biz kimiz",
     "lead": "Efendiler Grup, 2021 yılında Mersin'de kuruldu. Akdeniz'in en stratejik ticaret limanlarından birini merkez alarak, pamuk ve türev ürünlerinde küresel tedarik zincirleri kuruyoruz.",
-    "body": "21 ürün kategorisi, 14+ hedef ülke ve uluslararası sertifikalarla — Türki Cumhuriyetler'den Uzakdoğu'ya, AB'den ABD'ye uzanan bir tedarik ağı yönetiyoruz. Her balyada izlenebilirlik, her anlaşmada şeffaflık önceliğimiz.",
+    "body": "21 ürün kategorisi ve 14+ hedef ülkeyle Türki Cumhuriyetler'den Uzakdoğu'ya, AB'den ABD'ye uzanan bir tedarik ağı yönetiyoruz. Her balyada izlenebilirlik, her anlaşmada şeffaflık önceliğimiz.",
     "title": {
       "line1": "Yeni nesil bir",
       "line2_em": "pamuk tüccarı."
@@ -62,7 +62,7 @@
     "cat1": {
       "label": "01 — Pamuk / Cotton",
       "title": "Ham & Organik Pamuk",
-      "desc": "Ham, organik (GOTS), linter, penye telefi ve avaryalı — dünya pamuk pazarının temelini oluşturan kategoriler.",
+      "desc": "Ham, organik, linter, penye telefi ve avaryalı — dünya pamuk pazarının temelini oluşturan kategoriler.",
       "meta": "ürün · Incoterms EXW/FOB/CFR"
     },
     "cat2": {
@@ -97,8 +97,8 @@
     "line_3": "Sorumlu.",
     "card1_t": "Balya bazında izlenebilirlik",
     "card1_d": "Her balya, hasattan sevkiyata kadar izlenebilir.",
-    "card2_t": "GOTS & OEKO-TEX sertifikalı",
-    "card2_d": "Organik ve zararlı madde standartlarında tam uyum.",
+    "card2_t": "Hedef: GOTS ve OEKO-TEX",
+    "card2_d": "Organik ve zararlı madde standartlarında belgelendirme hedefimizdir.",
     "card3_t": "Materials Matter'a hazır",
     "card3_d": "Textile Exchange'in 2027 zorunlu standardına şimdiden hazırız."
   },
@@ -126,7 +126,7 @@
     "submit": "Teklif gönder"
   },
   "footer": {
-    "tagline": "Akdeniz'in pamuk tüccarı. Sertifikalı tedarik, şeffaf izlenebilirlik, küresel erişim.",
+    "tagline": "Akdeniz'in pamuk tüccarı. Şeffaf izlenebilirlik, küresel erişim.",
     "products_heading": "Ürünler",
     "company_heading": "Kurumsal",
     "address_heading": "Adres",
@@ -146,7 +146,7 @@
   "catalog": {
     "meta": {
       "title": "Ürünlerimiz — Efendiler Grup",
-      "description": "21 SKU, 4 kategori — Pamuk, pamuk telefi, iplik telefi ve elyaf. Sertifikalı, izlenebilir, küresel sevkiyatlı."
+      "description": "21 SKU, 4 kategori: pamuk, pamuk telefi, iplik telefi ve elyaf. İzlenebilir, küresel sevkiyatlı."
     },
     "eyebrow": "Katalog",
     "title": {
@@ -165,7 +165,7 @@
     "view_product": "İncele",
     "sku_label": "ürün",
     "category_intros": {
-      "cotton": "Ham, organik (GOTS), linter ve özel pamuk sınıfları.",
+      "cotton": "Ham, organik, linter ve özel pamuk sınıfları.",
       "cotton-waste": "Tarak, harman ve temizleme prosesi çıktıları.",
       "yarn-waste": "Ring üstübü, open-end ve ağartılmış çeşitler.",
       "fiber-other": "Viscon, polyester elyaf ve tekstil kırpıntıları."

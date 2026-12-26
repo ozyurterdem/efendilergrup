@@ -8,16 +8,42 @@
  *   - İstatistik güncellerken tek yer (bu dosya) değişir
  *   - TypeScript `as const` ile tam tip güvenliği sağlanır
  *
- * Certifications status:
- *   - "current" = şu an sahibi olduğumuz sertifika
- *   - "target"  = hedeflenen, marketing iletişiminde "standards"
- *                 olarak geçiyor ancak henüz resmi sertifika YOK
+ * Sertifika ve üyelik beyanı kuralı:
+ *   - "current" = belgesi elde, yayında gösterilir
+ *   - "target"  = hedeflenen, yayında GÖSTERİLMEZ
  *
- * NOT: Şu an hiçbir sertifika resmi olarak alınmış durumda değil.
- * Kullanıcı (Erdem Özyurt) henüz netleştirmedi. Alındıkça `status` alanı
- * tek tek 'target' → 'current' yapılacak. Footer/Trust marquee'de bu ayrıma
- * göre filtrelenebilir (örn. `certifications.filter(c => c.status === 'current')`).
+ * Bir beyan ancak belge numarası ya da doğrulama bağlantısı elde olduğunda
+ * 'current' yapılır. Bileşenler listeyi doğrudan değil `heldCertifications`,
+ * `heldMemberships` ve `isHeldCertification` üzerinden okur; böylece
+ * belgesi olmayan hiçbir ad sayfaya inmez.
  */
+
+type ClaimStatus = 'current' | 'target';
+
+interface CertificationEntry {
+  key: string;
+  name: string;
+  full: string;
+  status: ClaimStatus;
+}
+
+interface MembershipEntry {
+  name: string;
+  status: ClaimStatus;
+}
+
+const certifications: readonly CertificationEntry[] = [
+  { key: 'gots', name: 'GOTS', full: 'Global Organic Textile Standard', status: 'target' },
+  { key: 'oeko-tex', name: 'OEKO-TEX', full: 'OEKO-TEX Standard 100', status: 'target' },
+  { key: 'iso-9001', name: 'ISO 9001', full: 'Quality Management', status: 'target' },
+  { key: 'iso-14001', name: 'ISO 14001', full: 'Environmental Management', status: 'target' },
+  { key: 'ica', name: 'ICA', full: 'International Cotton Association', status: 'target' },
+];
+
+const memberships: readonly MembershipEntry[] = [
+  { name: 'Textile Exchange', status: 'target' },
+  { name: 'Akdeniz Tekstil Birliği', status: 'target' },
+];
 
 export const site = {
   name: 'Efendiler Grup',
@@ -34,7 +60,7 @@ export const site = {
 
   contact: {
     email: 'info@efendilergrup.com',
-    phone: '+90 XXX XXX XX XX', // ger\u00e7ek telefon geldi\u011finde swap
+    phone: '', // bo\u015fken hi\u00e7bir yerde g\u00f6sterilmez; E.164 d\u0131\u015f\u0131 bi\u00e7im yaz\u0131labilir
     whatsapp: '',
   },
 
@@ -43,13 +69,8 @@ export const site = {
     instagram: '',
   },
 
-  certifications: [
-    { key: 'gots',      name: 'GOTS',      full: 'Global Organic Textile Standard', status: 'target' },
-    { key: 'oeko-tex',  name: 'OEKO-TEX',  full: 'OEKO-TEX Standard 100',            status: 'target' },
-    { key: 'iso-9001',  name: 'ISO 9001',  full: 'Quality Management',               status: 'target' },
-    { key: 'iso-14001', name: 'ISO 14001', full: 'Environmental Management',         status: 'target' },
-    { key: 'ica',       name: 'ICA',       full: 'International Cotton Association', status: 'target' },
-  ],
+  certifications,
+  memberships,
 
   /**
    * Pazarlar — 3 bölge, toplam 14+ ülke. GlobalMap bölgesel listede
@@ -80,10 +101,21 @@ export const site = {
     countries: 14,
     skus: 21,
     categories: 4,
-    certs: 4,
     responseHours: 24,
   },
 } as const;
+
+const isHeld = (entry: { status: ClaimStatus }): boolean => entry.status === 'current';
+
+/** Belgesi elde olan sertifikalar. Yayında yalnız bunlar gösterilir. */
+export const heldCertifications = site.certifications.filter(isHeld);
+
+/** Teyitli üyelikler. Yayında yalnız bunlar gösterilir. */
+export const heldMemberships = site.memberships.filter(isHeld);
+
+/** Ürün verisindeki bir sertifika etiketi, elde olan bir sertifikaya mı ait? */
+export const isHeldCertification = (label: string): boolean =>
+  heldCertifications.some((c) => label.toUpperCase().startsWith(c.name.toUpperCase()));
 
 export const seo = {
   defaultOgImage: '/og-default.jpg',

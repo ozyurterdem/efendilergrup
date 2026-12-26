@@ -1,6 +1,7 @@
 ---
 import { useTranslations, type Locale } from '~/i18n';
 import { localizedHref } from '~/i18n/utils';
+import { site } from '~/data/site';
 
 export interface Props {
   locale: Locale;
@@ -29,6 +30,9 @@ const productHrefs = [
 ];
 
 const year = new Date().getFullYear();
+
+const { email, phone } = site.contact;
+const phoneHref = `tel:${phone.replace(/[^+\d]/g, '')}`;
 ---
 
 <footer id="iletisim" class="bg-bone-100 border-t border-bone-200">
@@ -51,12 +55,17 @@ const year = new Date().getFullYear();
         <address class="not-italic text-sm text-ink-700 leading-relaxed">
           Hal Mah. 6025 sk. No 108/A<br />
           Akdeniz / Mersin, Türkiye<br /><br />
-          <a href="mailto:info@efendilergrup.com" class="hover:text-forest-800">
-            info@efendilergrup.com
-          </a><br />
-          <a href="tel:+90XXXXXXXXXX" class="hover:text-forest-800">
-            +90 XXX XXX XX XX
+          <a href={`mailto:${email}`} class="hover:text-forest-800">
+            {email}
           </a>
+          {phone && (
+            <>
+              <br />
+              <a href={phoneHref} class="hover:text-forest-800">
+                {phone}
+              </a>
+            </>
+          )}
         </address>
       </div>
 

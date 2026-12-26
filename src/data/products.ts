@@ -13,6 +13,8 @@
  * Toplam: 5 + 5 + 7 + 4 = 21 SKU
  */
 
+import { isHeldCertification } from './site';
+
 export type ProductCategory =
   | 'cotton'
   | 'cotton-waste'
@@ -120,20 +122,18 @@ export const products: Product[] = [
     slug: 'organik-pamuk',
     category: 'cotton',
     names: {
-      tr: 'Organik Pamuk (GOTS)',
-      en: 'Organic Cotton (GOTS)',
-      ru: 'Органический хлопок (GOTS)',
+      tr: 'Organik Pamuk',
+      en: 'Organic Cotton',
+      ru: 'Органический хлопок',
     },
     description: {
-      tr: 'GOTS sertifikalı, pestisit ve GDO içermeyen organik pamuk. Sertifikalı üretici ağından temin edilir; parti bazlı izlenebilirlik ve Transaction Certificate ile sevk edilir. Premium ürünler, bebek ve cilt-teması kumaşlar için ideal.',
-      en: 'GOTS-certified organic cotton — pesticide-free and GMO-free. Sourced from a certified grower network and shipped with batch-level traceability plus a Transaction Certificate. Ideal for premium apparel, babywear and skin-contact fabrics.',
-      ru: 'Органический хлопок с сертификатом GOTS — без пестицидов и ГМО. Закупается у сертифицированной сети производителей, поставляется с партийной прослеживаемостью и сертификатом сделки (TC). Идеален для премиальной одежды, детского и контактного текстиля.',
+      tr: 'Pestisit ve GDO içermeyen organik pamuk. Parti bazlı izlenebilirlik ile sevk edilir. Premium ürünler, bebek ve cilt-teması kumaşlar için ideal.',
+      en: 'Organic cotton, pesticide-free and GMO-free. Shipped with batch-level traceability. Ideal for premium apparel, babywear and skin-contact fabrics.',
+      ru: 'Органический хлопок без пестицидов и ГМО. Поставляется с партийной прослеживаемостью. Идеален для премиальной одежды, детского и контактного текстиля.',
     },
     features: [
-      'GOTS + Transaction Certificate',
       'Parti bazlı tam izlenebilirlik',
       'Pestisit ve GDO içermez',
-      'OCS (Organic Content Standard) uyumlu seçenek',
     ],
     moq: 'Min 10 ton',
     incoterms: ['EXW', 'FOB', 'CFR', 'CIF'],
@@ -562,6 +562,14 @@ export const products: Product[] = [
 /* -------------------------------------------------------------------------- */
 
 /** Verilen kategoriye ait ürünleri döndürür. */
+/**
+ * Ürün sayfasında gösterilecek sertifikalar: yalnız belgesi elde olanlar.
+ * `certifications` alanı ürüne uygulanabilir standartları tutar; yayına
+ * `site.ts` içindeki 'current' kayıtlarla eşleşenler iner.
+ */
+export const publishedCertifications = (product: Product): string[] =>
+  (product.certifications ?? []).filter(isHeldCertification);
+
 export const getProductsByCategory = (category: ProductCategory): Product[] =>
   products.filter((p) => p.category === category);
 

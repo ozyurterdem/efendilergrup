@@ -11,9 +11,11 @@
  * i18n anahtarı:
  *   trust.heading → "Trusted across the cotton trade"
  *
- * Sertifikalar statik liste — görsel marka (brand-mark) olarak render edilir,
- * çeviriye tabi değildir.
+ * Liste `site.ts` içindeki belgesi elde ('current') sertifika ve üyeliklerden
+ * üretilir; ad görsel marka olarak basılır, çeviriye tabi değildir. Liste
+ * boşsa bölüm hiç render edilmez.
  */
+import { heldCertifications, heldMemberships } from '~/data/site';
 
 export interface Props {
   /** i18n translator. */
@@ -23,16 +25,12 @@ export interface Props {
 const { t } = Astro.props;
 
 const items: string[] = [
-  'GOTS Certified',
-  'OEKO-TEX Standard 100',
-  'ISO 9001',
-  'ISO 14001',
-  'ICA Member',
-  'Textile Exchange',
-  'Akdeniz Tekstil Birliği',
+  ...heldCertifications.map((c) => c.full),
+  ...heldMemberships.map((m) => m.name),
 ];
 ---
 
+{items.length > 0 && (
 <section
   class="bg-bone-100 border-y border-bone-200 py-8 overflow-hidden"
   aria-labelledby="trust-heading"
@@ -81,3 +79,4 @@ const items: string[] = [
     </div>
   </div>
 </section>
+)}
