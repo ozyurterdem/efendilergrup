@@ -1,6 +1,7 @@
 ---
 import { useTranslations, getAlternateLinks, type Locale } from '~/i18n';
 import { localizedHref } from '~/i18n/utils';
+import { site } from '~/data/site';
 
 export interface Props {
   locale: Locale;
@@ -26,8 +27,8 @@ const href = (path: string) => localizedHref(locale, path);
   <div class="max-w-[1400px] mx-auto px-8 py-2 flex justify-between items-center">
     <div class="flex gap-6">
       <span>📍 {t('topbar.location')}</span>
-      <span class="hidden md:inline">✉ info@efendilergrup.com</span>
-      <span class="hidden md:inline">📞 +90 XXX XXX XX XX</span>
+      <span class="hidden md:inline">✉ {site.contact.email}</span>
+      {site.contact.phone && <span class="hidden md:inline">📞 {site.contact.phone}</span>}
     </div>
     <div class="flex gap-1" aria-label="Language switcher">
       {

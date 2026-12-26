@@ -22,6 +22,7 @@ import {
   totalSkuCount,
   type Product,
   type ProductCategory,
+  publishedCertifications,
 } from '~/data/products';
 
 const locale: Locale = 'tr';
@@ -205,7 +206,7 @@ const productHref = (p: Product) => href(`urunler/${p.slug}`);
           <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {section.items.map((p, idx) => {
               const isFirst = idx === 0 && section.items.length > 2;
-              const certs = p.certifications ?? [];
+              const certs = publishedCertifications(p);
               const imgUrl = getProductImage(p.slug);
               return (
                 <a
